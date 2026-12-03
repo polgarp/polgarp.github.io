@@ -48,12 +48,7 @@ edge-to-edge — which is the point of naming it.
 {%- assign _width = include.width | default: _p.width -%}
 {%- assign _svg = include.svg | default: _p.svg -%}
 {%- assign _shape = site.data.illo_shapes[_object] -%}
-{%- comment -%}
-`path` takes the object's geometry inline instead of from illo_shapes.yml.
-For one-offs whose shape must not live in this public repo (the private pitch
-pages). Same 100x100 grammar; pass `object` too, it still names the id.
-{%- endcomment -%}
-{%- assign _path = include.path | default: _shape.d -%}
+{%- assign _path = _shape.d -%}
 {%- assign _fit = include.fit | default: _p.fit | default: _shape.fit | default: "contain" -%}
 {%- assign _id = _object | append: "-" | append: _verb | append: "-" | append: _seed -%}
 {%- comment -%}

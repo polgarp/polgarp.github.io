@@ -22,8 +22,31 @@ Writing guides (.pitch-guide) render visibly so drafts can be previewed with
   <header class="pitch__head">
     <p class="pitch__role">{{ page.role }}</p>
     <h1 class="post__title pitch__title">Péter <span class="pitch__amp">&amp;</span> {{ page.company }}</h1>
-    {%- if page.illo.path %}
-    {% include illustration object="pitch" path=page.illo.path verb=page.illo.verb seed=page.illo.seed fit="wide" width="wide" height=page.illo.height alt=page.illo.alt %}
+    {%- comment -%}
+      The motif: a still dot grid cut to the company's shape. The live glyph
+      engine was tried here first and read as noise: it is built for essays,
+      where the reader plays with it. A pitch's picture has to read at a
+      glance. Same grid as the site's illustrations, held still.
+
+      Drawn in the pitch's own viewBox, scaled uniformly (never stretched), on
+      a 1-unit pitch with a dot centred in each cell. Keep every edge of the
+      shape on a whole number and no dot is ever cut in half. Holes use
+      opposite winding, so detail can be cut out of a block and drawn back in.
+    {%- endcomment -%}
+    {%- if page.motif.path %}
+    <figure class="pitch__motif">
+      <svg viewBox="{{ page.motif.viewbox | default: '0 0 120 36' }}" role="img" aria-label="{{ page.motif.alt | escape }}">
+        <defs>
+          <pattern id="pitch-dots" width="1" height="1" patternUnits="userSpaceOnUse">
+            <circle cx="0.5" cy="0.5" r="0.3" fill="currentColor"/>
+          </pattern>
+          <clipPath id="pitch-shape">
+            <path d="{{ page.motif.path }}"/>
+          </clipPath>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#pitch-dots)" clip-path="url(#pitch-shape)"/>
+      </svg>
+    </figure>
     {%- endif %}
   </header>
 
