@@ -60,6 +60,9 @@
     {%- capture seo_tags %}{{ seo_parts[0] }}{{ share_tags }}{{ seo_parts[1] }}{% endcapture -%}
   {%- endunless %}
   {{ seo_tags }}
+  {%- if page.noindex %}
+  <meta name="robots" content="noindex, nofollow">
+  {%- endif %}
   {% feed_meta %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

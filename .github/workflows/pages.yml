@@ -1,0 +1,76 @@
+# Builds and deploys polgarp.com. Replaces the legacy GitHub Pages build so the
+# private pitch pages (polgarp/pitches) can be checked out into _pitches/ at
+# build time without ever being committed here.
+#
+# Pitches changed? Pushing to the private repo doesn't trigger this; run
+#   gh workflow run pages.yml -R polgarp/polgarp.github.io
+name: Deploy site
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Secrets can't be tested in `if:` directly. Without the token the site
+      # still builds, just without pitches.
+      HAS_PITCHES: ${{ secrets.PITCHES_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out private pitches
+        if: env.HAS_PITCHES == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: polgarp/pitches
+          token: ${{ secrets.PITCHES_TOKEN }}
+          path: _pitches
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.1"
+          bundler-cache: true
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build
+        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+        env:
+          JEKYLL_ENV: production
+          # The github-pages gem's metadata plugin queries the API; without a
+          # token it is rate-limited and can fail the build.
+          JEKYLL_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # A published pitch that still carries a writing guide is a draft that
+      # escaped. Fail loudly rather than ship it.
+      - name: Refuse unfinished pitches
+        run: |
+          if grep -rl 'class="pitch-guide"' _site; then
+            echo "::error::A published pitch still contains a writing guide."
+            exit 1
+          fi
+
+      - uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

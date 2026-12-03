@@ -146,6 +146,14 @@ defaults:
       type: playground
     values:
       layout: page
+  # _pitches (private, see collections below)
+  - scope:
+      path: ""
+      type: pitches
+    values:
+      layout: pitch
+      sitemap: false
+      noindex: true
 
 collections:
   portfolio:
@@ -154,6 +162,15 @@ collections:
   playground:
     output: true
     permalink: /:collection/:path/
+  # One-off pitch pages, one per application. The source is a separate PRIVATE
+  # repo (polgarp/pitches) cloned into _pitches/ and gitignored here; the deploy
+  # workflow checks it out at build time. Served under /portfolio/ but kept out
+  # of every listing: search.json, Journey and the feed only read posts,
+  # portfolio and playground, and the defaults below drop them from the sitemap
+  # and from search engines.
+  pitches:
+    output: true
+    permalink: /portfolio/:path/
 
 social:
   type: "Person"

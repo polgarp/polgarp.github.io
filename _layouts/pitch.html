@@ -1,0 +1,50 @@
+---
+layout: default
+---
+{%- comment -%}
+A one-off pitch page for one application. The content lives in the private
+polgarp/pitches repo; this layout is the fixed frame every pitch shares:
+
+  Péter & <company>   the header, with the company's own glyph motif
+  {{ content }}       the pitch, the annotated story cards, how I'd start
+  the quiet ending    "I'm doing other things too", from _data/pitch.yml
+
+The site chrome is toned down by [data-layout="pitch"] in _components.scss:
+brand and theme switch stay, the nav and search go. This page is a
+conversation with one reader, not a door into the rest of the site, so the
+rest of the site waits at the end instead.
+
+Writing guides (.pitch-guide) render visibly so drafts can be previewed with
+`jekyll serve --unpublished`. The deploy fails if one ships.
+{%- endcomment -%}
+{%- assign end = site.data.pitch.ending -%}
+<article class="pitch">
+  <header class="pitch__head">
+    <p class="pitch__role">{{ page.role }}</p>
+    <h1 class="post__title pitch__title">Péter <span class="pitch__amp">&amp;</span> {{ page.company }}</h1>
+    {%- if page.illo.path %}
+    {% include illustration object="pitch" path=page.illo.path verb=page.illo.verb seed=page.illo.seed fit="wide" width="wide" height=page.illo.height alt=page.illo.alt %}
+    {%- endif %}
+  </header>
+
+  <div class="pitch__body">
+    {{ content }}
+  </div>
+
+  <footer class="pitch__end">
+    <h2 class="pitch__end-headline">{{ end.headline }}</h2>
+    {%- if end.guide %}
+    <div class="pitch-guide">{{ end.guide | markdownify }}</div>
+    {%- endif %}
+    {%- if end.line %}<p>{{ end.line }}</p>{% endif %}
+    <ul class="pitch__links">
+      {%- for link in end.links %}
+      <li><a href="{{ link.url | relative_url }}">{{ link.title }}</a>{% if link.note %} <span class="pitch__link-note">{{ link.note }}</span>{% endif %}</li>
+      {%- endfor %}
+    </ul>
+    <p class="pitch__actions">
+      <a class="button" href="mailto:{{ site.email }}?subject={{ page.title | url_encode }}">Write to me</a>
+      <a href="{{ site.linkedin_url }}">LinkedIn</a>
+    </p>
+  </footer>
+</article>

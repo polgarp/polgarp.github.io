@@ -1,0 +1,28 @@
+# The shared ending of every pitch page (_layouts/pitch.html). Generic on
+# purpose: anything company-specific belongs in the pitch itself, which lives
+# in the private repo. Delete `guide` once `line` is in your words.
+ending:
+  headline: "I'm doing other things too"
+  guide: |
+    **The ending.** One or two sentences, wry, low-stakes. The pitch
+    is done; this is the "by the way" at the door. Say there's more if they're
+    curious, without selling it again. Same text on every pitch, so keep it
+    company-free.
+    - Raw material: the Journey page (the generic version of this page), 9am26
+      (the newsletter, what you're thinking about lately), Playground (things you
+      build for fun, which says "hands-on" without claiming it).
+    - Don't end on a CTA cliché ("let's talk!"). The button below already asks.
+  line: ""
+  links:
+    - title: "Journey"
+      url: /portfolio/
+      note: "the long version, every story"
+    - title: "9am26"
+      url: /categories/newsletter/
+      note: "what I'm thinking about lately"
+    - title: "Playground"
+      url: /playground/
+      note: "things I build for fun"
+    - title: "CV"
+      url: /assets/cv/Peter-Balazs-Polgar-cv.pdf
+      note: "PDF"
