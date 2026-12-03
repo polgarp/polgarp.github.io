@@ -11,10 +11,11 @@ on:
     branches: [master]
   workflow_dispatch:
 
+# Least privilege: the build job (which holds PITCHES_TOKEN and runs
+# third-party code) can only read; only the deploy job can publish.
 permissions:
   contents: read
-  pages: write
-  id-token: write
+  pages: read  # configure-pages reads the site's base path
 
 concurrency:
   group: pages
@@ -29,6 +30,8 @@ jobs:
       HAS_PITCHES: ${{ secrets.PITCHES_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Check out private pitches
         if: env.HAS_PITCHES == 'true'
@@ -37,8 +40,9 @@ jobs:
           repository: polgarp/pitches
           token: ${{ secrets.PITCHES_TOKEN }}
           path: _pitches
+          persist-credentials: false
 
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@dded702b094698505298fa97dd589e6cd7f0db38 # v1.347.0
         with:
           ruby-version: "3.1"
           bundler-cache: true
@@ -68,6 +72,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
