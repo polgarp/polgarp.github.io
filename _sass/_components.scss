@@ -2499,9 +2499,17 @@ img.emoji {
     max-width: var(--measure);
   }
 
+  // The base reset zeroes paragraph margins and .post__body's rhythm isn't
+  // inherited here, so the pitch sets its own: an ordinary gap between
+  // paragraphs, a wider one under the larger opening paragraph.
+  > p + p {
+    margin-top: 1.25rem;
+  }
+
   > p:first-of-type {
     font-size: var(--text-md);
     line-height: 1.5;
+    margin-bottom: 2rem;
   }
 
   > h2 {
