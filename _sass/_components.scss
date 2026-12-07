@@ -2542,6 +2542,12 @@ img.emoji {
   }
 }
 
+// A card can also stand alone as the evidence under a heading, with the
+// argument it backs following it: give that text the paragraph gap back.
+.pitch__body > .pitch__cards + p {
+  margin-top: 1.5rem;
+}
+
 .pitch__end {
   border-top: 1px solid var(--rule);
   padding-top: 2.5rem;
